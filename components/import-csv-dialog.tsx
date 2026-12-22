@@ -26,11 +26,8 @@ interface ParsedLocation {
   institutionName: string | null
   institutionNickname: string | null
   pharmacyId: string | null
-  institutionEmail: string | null
   institutionMappedState: string | null
   institutionStatus: string | null
-  siteKeyAccess: string | null
-  institutionPhoneNo: string | null
   addressLine1: string | null
   addressLine2: string | null
   addressLine3: string | null
@@ -56,11 +53,8 @@ const allowedColumns = [
   "institutionName",
   "institutionNickname",
   "pharmacyId",
-  "institutionEmail",
   "institutionMappedState",
   "institutionStatus",
-  "siteKeyAccess",
-  "institutionPhoneNo",
   "addressLine1",
   "addressLine2",
   "addressLine3",
@@ -91,17 +85,10 @@ const columnMapping: Record<string, keyof ParsedLocation> = {
   institutionnickname: "institutionNickname",
   nickname: "institutionNickname",
   pharmacyid: "pharmacyId",
-  institutionemail: "institutionEmail",
-  email: "institutionEmail",
   institutionmappedstate: "institutionMappedState",
   mappedstate: "institutionMappedState",
   institutionstatus: "institutionStatus",
   status: "institutionStatus",
-  sitekeyaccess: "siteKeyAccess",
-  accesskey: "siteKeyAccess",
-  institutionphoneno: "institutionPhoneNo",
-  phone: "institutionPhoneNo",
-  phone_number: "institutionPhoneNo",
   addressline1: "addressLine1",
   address1: "addressLine1",
   street_address: "addressLine1",
@@ -281,11 +268,8 @@ export function ImportCsvDialog({ open, onOpenChange, companyId, onSuccess }: Im
     "institutionName*",
     "institutionNickname",
     "pharmacyId*",
-    "institutionEmail*",
     "institutionMappedState*",
     "institutionStatus*",
-    "siteKeyAccess*",
-    "institutionPhoneNo",
     "addressLine1",
     "addressLine2",
     "addressLine3",
@@ -418,11 +402,8 @@ export function ImportCsvDialog({ open, onOpenChange, companyId, onSuccess }: Im
           institutionName: null,
           institutionNickname: null,
           pharmacyId: null,
-          institutionEmail: null,
           institutionMappedState: null,
           institutionStatus: null,
-          siteKeyAccess: null,
-          institutionPhoneNo: null,
           addressLine1: null,
           addressLine2: null,
           addressLine3: null,
@@ -679,11 +660,8 @@ export function ImportCsvDialog({ open, onOpenChange, companyId, onSuccess }: Im
         institutionname: row.institutionName || null,
         institutionnickname: row.institutionNickname || null,
         pharmacyid: row.pharmacyId || null,
-        institutionemail: row.institutionEmail || null,
         institutionmappedstate: row.institutionMappedState || null,
         institutionstatus: row.institutionStatus || null,
-        sitekeyaccess: row.siteKeyAccess || null,
-        institutionphoneno: row.institutionPhoneNo || null,
         addressline1: row.addressLine1 || null,
         addressline2: row.addressLine2 || null,
         addressline3: row.addressLine3 || null,

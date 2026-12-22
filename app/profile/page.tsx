@@ -474,7 +474,7 @@ export default function ProfilePage() {
     // Fetch all locations (not just ACTIVE) so status filter can work
     const { data, error: locationsError } = await supabase
       .from("locations")
-      .select("id, institutioncode, institutionname, institutionnickname, pharmacyid, institutionemail, institutionmappedstate, institutionstatus, sitekeyaccess, institutionphoneno, addressline1, addressline2, addressline3, addresssuburb, addressstate, addresspostcode, addresslatitude, addresslongitude, created_at, provider")
+      .select("id, institutioncode, institutionname, institutionnickname, pharmacyid, institutionmappedstate, institutionstatus, addressline1, addressline2, addressline3, addresssuburb, addressstate, addresspostcode, addresslatitude, addresslongitude, created_at, provider")
       .eq("company_id", companyId)
 
     if (locationsError) {
@@ -496,8 +496,8 @@ export default function ProfilePage() {
       postcode: row.addresspostcode,
       country: "Australia",
       contact_name: null, // This field doesn't exist in the database schema
-      contact_email: row.institutionemail,
-      contact_phone: row.institutionphoneno,
+      contact_email: null,
+      contact_phone: null,
       latitude: row.addresslatitude,
       longitude: row.addresslongitude,
       created_at: row.created_at,
@@ -507,7 +507,6 @@ export default function ProfilePage() {
       institutionnickname: row.institutionnickname || null,
       pharmacyid: row.pharmacyid || null,
       institutionmappedstate: row.institutionmappedstate || null,
-      sitekeyaccess: row.sitekeyaccess || null,
       addressline2: row.addressline2 || null,
       addressline3: row.addressline3 || null,
     } as PoiLocation & { institutionnickname?: string | null; pharmacyid?: string | null; institutionmappedstate?: string | null; sitekeyaccess?: string | null; addressline2?: string | null; addressline3?: string | null }))
@@ -578,8 +577,6 @@ export default function ProfilePage() {
       addressstate: data.state || null,
       addresspostcode: data.postcode || null,
       addresssuburb: data.addressSuburb || null,
-      institutionemail: data.contactEmail || null,
-      institutionphoneno: data.contactPhone || null,
       provider: provider || null,
       institutioncode: institutionCodeValue || null,
       institutionnickname: data.institutionNickname || null,
@@ -592,7 +589,6 @@ export default function ProfilePage() {
       // Update existing location - always include all fields that can be edited
       // Always include pharmacyid, sitekeyaccess, and institutionstatus in edit mode
       locationData.pharmacyid = data.pharmacyId !== undefined ? (data.pharmacyId.trim() || null) : null
-      locationData.sitekeyaccess = data.siteKeyAccess !== undefined ? (data.siteKeyAccess ? 1 : null) : null
       locationData.institutionstatus = data.institutionStatus || "ACTIVE"
       
       // Use API route to update POI (bypasses RLS)
@@ -624,7 +620,6 @@ export default function ProfilePage() {
       // Insert new location - always set status to ACTIVE
       locationData.institutionstatus = "ACTIVE"
       locationData.pharmacyid = data.pharmacyId || null
-      locationData.sitekeyaccess = data.siteKeyAccess !== undefined ? (data.siteKeyAccess ? 1 : null) : null
       locationData.company_id = profile.company.id
       const { error: insertError } = await supabase
         .from("locations")
@@ -679,8 +674,6 @@ export default function ProfilePage() {
       if (updates.state !== undefined) locationData.addressstate = updates.state
       if (updates.postcode !== undefined) locationData.addresspostcode = updates.postcode
       if (updates.country !== undefined) locationData.addresscountry = updates.country
-      if (updates.contact_email !== undefined) locationData.institutionemail = updates.contact_email
-      if (updates.contact_phone !== undefined) locationData.institutionphoneno = updates.contact_phone
       if (updates.latitude !== undefined) locationData.addresslatitude = updates.latitude
       if (updates.longitude !== undefined) locationData.addresslongitude = updates.longitude
       if (provider !== null) locationData.provider = provider
@@ -690,7 +683,6 @@ export default function ProfilePage() {
       if (updatesAny.institutionNickname !== undefined) locationData.institutionnickname = updatesAny.institutionNickname
       if (updatesAny.pharmacy_id !== undefined) locationData.pharmacyid = updatesAny.pharmacy_id || null
       if (updatesAny.institutionStatus !== undefined) locationData.institutionstatus = updatesAny.institutionStatus || "ACTIVE"
-      if (updatesAny.siteKeyAccess !== undefined) locationData.sitekeyaccess = updatesAny.siteKeyAccess ? 1 : null
       if (updatesAny.institutionstatus !== undefined) locationData.institutionstatus = updatesAny.institutionstatus || "ACTIVE"
 
       // Use API route to update POI (bypasses RLS)

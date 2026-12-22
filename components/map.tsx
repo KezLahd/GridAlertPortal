@@ -481,12 +481,6 @@ function GoogleMapView({ outages, outageType, searchQuery = "", selectedOutageId
               </Badge>
             </div>
           )}
-          {poi.institution_email && (
-            <div><strong>Email:</strong> {poi.institution_email}</div>
-          )}
-          {poi.institution_phone && (
-            <div><strong>Phone:</strong> {poi.institution_phone}</div>
-          )}
         </div>
       </div>
     )

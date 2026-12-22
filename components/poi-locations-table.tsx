@@ -757,18 +757,6 @@ export function PoiLocationsTable({
                           <SortIcon field="postcode" />
                         </button>
                       </TableHead>
-                      <TableHead className="font-semibold text-gray-300 md:text-foreground uppercase text-sm py-3">
-                        <button className="flex items-center gap-1 text-gray-300 md:text-foreground" onClick={() => handleSort("contact_email")}>
-                          Contact Email
-                          <SortIcon field="contact_email" />
-                        </button>
-                      </TableHead>
-                      <TableHead className="font-semibold text-gray-300 md:text-foreground uppercase text-sm py-3">
-                        <button className="flex items-center gap-1 text-gray-300 md:text-foreground" onClick={() => handleSort("contact_phone")}>
-                          Contact Phone
-                          <SortIcon field="contact_phone" />
-                        </button>
-                      </TableHead>
                       {isAdmin && <TableHead className="w-16 hidden md:table-cell"></TableHead>}
                       {isAdmin && <TableHead className="w-12 md:hidden"></TableHead>}
                     </TableRow>
@@ -776,7 +764,7 @@ export function PoiLocationsTable({
                   <TableBody>
                     {paginatedLocations.length === 0 ? (
                       <TableRow className="border-gray-900 md:border-[hsl(var(--border))]">
-                        <TableCell colSpan={isAdmin ? 10 : 8} className="text-center py-8 text-gray-400 md:text-muted-foreground">
+                        <TableCell colSpan={isAdmin ? 8 : 6} className="text-center py-8 text-gray-400 md:text-muted-foreground">
                           No locations found matching your search.
                         </TableCell>
                       </TableRow>
@@ -883,8 +871,6 @@ export function PoiLocationsTable({
                           </TableCell>
                           <TableCell className="text-white md:text-foreground">{location.state || "—"}</TableCell>
                           <TableCell className="text-white md:text-foreground">{location.postcode || "—"}</TableCell>
-                          <TableCell className="text-white md:text-foreground">{location.contact_email || "—"}</TableCell>
-                          <TableCell className="text-white md:text-foreground">{location.contact_phone || "—"}</TableCell>
                           {isAdmin && (
                             <TableCell className="w-16 hidden md:table-cell"></TableCell>
                           )}

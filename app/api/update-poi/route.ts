@@ -11,7 +11,8 @@ export async function POST(request: Request) {
 
     const { locationId, locationData: raw } = await request.json()
     // these say which company and row the site is, so they can't be changed from here
-    const { id: _id, company_id: _c, created_at: _ca, geom: _g, ...locationData } = (raw ?? {}) as Record<string, unknown>
+    // sites hold public data only: contact email, phone and key access are never stored
+    const { id: _id, company_id: _c, created_at: _ca, geom: _g, institutionemail: _e, institutionphoneno: _p, sitekeyaccess: _k, ...locationData } = (raw ?? {}) as Record<string, unknown>
 
     if (!locationId) {
       return NextResponse.json({ error: "Location ID is required" }, { status: 400 })
@@ -27,7 +28,7 @@ export async function POST(request: Request) {
       .update(locationData)
       .eq("id", locationId)
       .eq("company_id", companyId)
-      .select("id, institutionstatus, pharmacyid, sitekeyaccess")
+      .select("id, institutionstatus, pharmacyid")
 
     if (updateError) {
       console.error("Error updating POI:", updateError)

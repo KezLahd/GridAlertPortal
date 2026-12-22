@@ -516,14 +516,11 @@ export function PoiEditDialog({ open, onOpenChange, location, onSave, companyId 
         city: addressSuburb,
         state: state,
         postcode: postcode,
-        contact_email: contactEmail,
-        contact_phone: contactPhone,
         latitude: latitude,
         longitude: longitude,
         pharmacy_id: pharmacyId || null,
         institutionNickname: institutionNickname || null,
         institutionStatus: institutionStatus,
-        siteKeyAccess: siteKeyAccess,
         addressline2: addressLine2 || null,
         addressline3: addressLine3 || null,
       }
@@ -1289,50 +1286,6 @@ export function PoiEditDialog({ open, onOpenChange, location, onSave, companyId 
               )}
           </div>
 
-          {/* Contact Email */}
-            <div className="space-y-2">
-              <div className="md:hidden">
-                <MobileInput
-                  label="Contact Email"
-                  type="email"
-                  value={contactEmail}
-                  onChange={(e) => setContactEmail(e.target.value)}
-                  placeholder="email@example.com"
-                />
-              </div>
-              <div className="hidden md:block">
-                <DesktopInput
-                  label="Contact Email"
-              type="email"
-                  value={contactEmail}
-                  onChange={(e) => setContactEmail(e.target.value)}
-              placeholder="email@example.com"
-            />
-              </div>
-          </div>
-
-          {/* Contact Phone */}
-            <div className="space-y-2">
-              <div className="md:hidden">
-                <MobileInput
-                  label="Contact Phone"
-                  type="tel"
-                  value={contactPhone}
-                  onChange={(e) => setContactPhone(e.target.value)}
-                  placeholder="Enter phone number"
-                />
-              </div>
-              <div className="hidden md:block">
-                <DesktopInput
-                  label="Contact Phone"
-                  type="tel"
-                  value={contactPhone}
-                  onChange={(e) => setContactPhone(e.target.value)}
-              placeholder="Enter phone number"
-                />
-              </div>
-            </div>
-
             {/* Pharmacy ID and Nickname - Same Row */}
             <div className="grid grid-cols-2 gap-3 md:gap-4">
               <div className="space-y-2 min-w-0">
@@ -1411,34 +1364,6 @@ export function PoiEditDialog({ open, onOpenChange, location, onSave, companyId 
           </div>
         </div>
 
-              <div className="space-y-2 min-w-0">
-                <div className="md:hidden">
-                  <MobileDropdownSelect
-                    value={siteKeyAccess ? "true" : "false"}
-                    options={[
-                      { value: "true", label: "True" },
-                      { value: "false", label: "False" },
-                    ]}
-                    onChange={(val) => setSiteKeyAccess(val === "true")}
-                    placeholder="Site Key Access"
-                    portalContainer={dialogContentRef.current}
-                    onOpenChange={setIsSelectOpen}
-                  />
-                </div>
-                <div className="hidden md:block">
-                  <DesktopDropdownSelect
-                    value={siteKeyAccess ? "true" : "false"}
-                    options={[
-                      { value: "true", label: "True" },
-                      { value: "false", label: "False" },
-                    ]}
-                    onChange={(val) => setSiteKeyAccess(val === "true")}
-                    placeholder="Site Key Access"
-                    portalContainer={dialogContentRef.current}
-                    onOpenChange={setIsSelectOpen}
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -1449,7 +1374,7 @@ export function PoiEditDialog({ open, onOpenChange, location, onSave, companyId 
           </Button>
           <Button 
             onClick={handleSave} 
-            disabled={isSaving || !poiName.trim() || !locationAddress.trim() || latitude === null || longitude === null || !contactEmail.trim() || !contactPhone.trim() || !institutionCode.trim() || !pharmacyId.trim()} 
+            disabled={isSaving || !poiName.trim() || !locationAddress.trim() || latitude === null || longitude === null || !institutionCode.trim() || !pharmacyId.trim()} 
             className="text-xs md:text-sm text-[#24211C] md:text-[#24211C] bg-[#F2B300] md:bg-[hsl(var(--primary))] hover:bg-[#F5C023] md:hover:bg-[hsl(var(--primary))] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSaving ? (

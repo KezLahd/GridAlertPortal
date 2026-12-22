@@ -281,8 +281,6 @@ export function AddPoiDialog({
   const [fieldErrors, setFieldErrors] = useState({
     poiName: "",
     location: "",
-    contactEmail: "",
-    contactPhone: "",
     institutionCode: "",
     pharmacyId: "",
     siteKeyAccess: "",
@@ -617,8 +615,6 @@ export function AddPoiDialog({
       setFieldErrors({
         poiName: "",
         location: "",
-        contactEmail: "",
-        contactPhone: "",
         institutionCode: "",
         pharmacyId: "",
         siteKeyAccess: "",
@@ -673,8 +669,6 @@ export function AddPoiDialog({
     const errors = {
       poiName: !poiName.trim() ? "POI Name is required" : "",
       location: !locationAddress.trim() || latitude === null || longitude === null ? "Location is required" : "",
-      contactEmail: !contactEmail.trim() ? "Contact Email is required" : "",
-      contactPhone: !contactPhone.trim() ? "Contact Phone is required" : "",
       institutionCode: !institutionCode.trim() ? "Code is required" : "",
       pharmacyId: !pharmacyId.trim() ? "Pharmacy ID is required" : "",
       siteKeyAccess: "",
@@ -706,15 +700,12 @@ export function AddPoiDialog({
         location: locationAddress.trim(),
         latitude,
         longitude,
-        contactEmail: contactEmail.trim() || undefined,
-        contactPhone: contactPhone.trim() || undefined,
         state: state || undefined,
         postcode: postcode || undefined,
         institutionCode: institutionCode.trim() || undefined,
         institutionNickname: institutionNickname.trim() || undefined,
         pharmacyId: pharmacyId.trim() || undefined,
         institutionStatus: isEditMode ? institutionStatus : undefined,
-        siteKeyAccess: siteKeyAccess ? 1 : null,
         addressLine1: addressLine1.trim() || undefined,
         addressLine2: addressLine2.trim() || undefined,
         addressLine3: addressLine3.trim() || undefined,
@@ -1502,70 +1493,6 @@ export function AddPoiDialog({
                   )}
                 </div>
 
-                {/* Contact Email */}
-                <div className="space-y-2">
-                  <div className="md:hidden">
-                    <MobileInput
-                      label="Contact Email"
-                    type="email"
-                    value={contactEmail}
-                    onChange={(e) => {
-                      setContactEmail(e.target.value)
-                      setFieldErrors(prev => ({ ...prev, contactEmail: "" }))
-                    }}
-                      isRequired
-                    isInvalid={!!fieldErrors.contactEmail}
-                    errorMessage={fieldErrors.contactEmail}
-                    />
-                  </div>
-                  <div className="hidden md:block">
-                    <DesktopInput
-                      label="Contact Email"
-                      type="email"
-                      value={contactEmail}
-                      onChange={(e) => {
-                        setContactEmail(e.target.value)
-                        setFieldErrors(prev => ({ ...prev, contactEmail: "" }))
-                      }}
-                      isRequired
-                      isInvalid={!!fieldErrors.contactEmail}
-                      errorMessage={fieldErrors.contactEmail}
-                  />
-                  </div>
-                </div>
-
-                {/* Contact Phone */}
-                <div className="space-y-2">
-                  <div className="md:hidden">
-                    <MobileInput
-                      label="Contact Phone"
-                    type="tel"
-                    value={contactPhone}
-                    onChange={(e) => {
-                      setContactPhone(e.target.value)
-                      setFieldErrors(prev => ({ ...prev, contactPhone: "" }))
-                    }}
-                      isRequired
-                    isInvalid={!!fieldErrors.contactPhone}
-                    errorMessage={fieldErrors.contactPhone}
-                    />
-                  </div>
-                  <div className="hidden md:block">
-                    <DesktopInput
-                      label="Contact Phone"
-                      type="tel"
-                      value={contactPhone}
-                      onChange={(e) => {
-                        setContactPhone(e.target.value)
-                        setFieldErrors(prev => ({ ...prev, contactPhone: "" }))
-                      }}
-                      isRequired
-                      isInvalid={!!fieldErrors.contactPhone}
-                      errorMessage={fieldErrors.contactPhone}
-                  />
-                  </div>
-                </div>
-
                 {/* Pharmacy ID */}
                 <div className="space-y-2">
                   <div className="md:hidden">
@@ -1599,45 +1526,6 @@ export function AddPoiDialog({
                   )}
                 </div>
 
-
-                {/* Site Key Access */}
-                <div className="space-y-2">
-                  <div className="md:hidden">
-                    <MobileDropdownSelect
-                      value={siteKeyAccess ? "true" : "false"}
-                      options={[
-                        { value: "true", label: "True" },
-                        { value: "false", label: "False" },
-                      ]}
-                      onChange={(val) => {
-                        setSiteKeyAccess(val === "true")
-                      setFieldErrors(prev => ({ ...prev, siteKeyAccess: "" }))
-                    }}
-                      placeholder="Select Site Key Access *"
-                      portalContainer={dialogContentRef.current}
-                      onOpenChange={setIsSelectOpen}
-                    />
-                  </div>
-                  <div className="hidden md:block">
-                    <DesktopDropdownSelect
-                      value={siteKeyAccess ? "true" : "false"}
-                      options={[
-                        { value: "true", label: "True" },
-                        { value: "false", label: "False" },
-                      ]}
-                      onChange={(val) => {
-                        setSiteKeyAccess(val === "true")
-                        setFieldErrors(prev => ({ ...prev, siteKeyAccess: "" }))
-                      }}
-                      placeholder="Select Site Key Access *"
-                      portalContainer={dialogContentRef.current}
-                      onOpenChange={setIsSelectOpen}
-                    />
-                  </div>
-                  {fieldErrors.siteKeyAccess && (
-                    <div className="text-red-400 md:text-red-600 text-xs mt-1">{fieldErrors.siteKeyAccess}</div>
-                  )}
-                </div>
 
                 {/* Institution Status - only show for edit mode */}
                 {isEditMode && (

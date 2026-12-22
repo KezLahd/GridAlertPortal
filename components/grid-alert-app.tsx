@@ -882,7 +882,7 @@ export default function GridAlertApp({ initialOutageType = "unplanned" }: GridAl
     try {
       const { data, error } = await supabase
         .from("locations")
-        .select("id, institutioncode, institutionname, institutionemail, institutionphoneno, addresslatitude, addresslongitude, addressline1, addresssuburb, addressstate, addresspostcode, provider")
+        .select("id, institutioncode, institutionname, addresslatitude, addresslongitude, addressline1, addresssuburb, addressstate, addresspostcode, provider")
         .eq("company_id", companyId)
         .eq("institutionstatus", "ACTIVE")
         .order("created_at", { ascending: false })
@@ -897,8 +897,6 @@ export default function GridAlertApp({ initialOutageType = "unplanned" }: GridAl
           id: location.id,
           poi_name: location.institutionname || "",
           institution_code: location.institutioncode,
-          institution_email: location.institutionemail,
-          institution_phone: location.institutionphoneno,
           latitude: location.addresslatitude,
           longitude: location.addresslongitude,
           street_address: location.addressline1,

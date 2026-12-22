@@ -16,11 +16,11 @@ type AddData = Parameters<React.ComponentProps<typeof AddPoiDialog>["onSave"]>[0
 const toPoi = (row: any): PoiLocation => ({
   id: row.id, institution_code: row.institutioncode, poi_name: row.institutionname, street_address: row.addressline1,
   city: row.addresssuburb, state: row.addressstate, postcode: row.addresspostcode, country: "Australia", contact_name: null,
-  contact_email: row.institutionemail, contact_phone: row.institutionphoneno, latitude: row.addresslatitude,
+  contact_email: null, contact_phone: null, latitude: row.addresslatitude,
   longitude: row.addresslongitude, created_at: row.created_at, institutionstatus: row.institutionstatus || null,
   provider: row.provider || null,
   ...({ institutionnickname: row.institutionnickname || null, pharmacyid: row.pharmacyid || null, institutionmappedstate: row.institutionmappedstate || null,
-    sitekeyaccess: row.sitekeyaccess || null, addressline2: row.addressline2 || null, addressline3: row.addressline3 || null } as any),
+    addressline2: row.addressline2 || null, addressline3: row.addressline3 || null } as any),
 })
 
 async function providerFor(lat?: number | null, lng?: number | null, postcode?: string | null, state?: string | null) {
@@ -40,7 +40,7 @@ export function useSiteDialogs(toast: (m: string) => void) {
 
   const openEdit = async (id: string) => {
     const { data: row, error } = await supabase.from("locations")
-      .select("id, institutioncode, institutionname, institutionnickname, pharmacyid, institutionemail, institutionmappedstate, institutionstatus, sitekeyaccess, institutionphoneno, addressline1, addressline2, addressline3, addresssuburb, addressstate, addresspostcode, addresslatitude, addresslongitude, created_at, provider")
+      .select("id, institutioncode, institutionname, institutionnickname, pharmacyid, institutionmappedstate, institutionstatus, addressline1, addressline2, addressline3, addresssuburb, addressstate, addresspostcode, addresslatitude, addresslongitude, created_at, provider")
       .eq("id", id).maybeSingle()
     if (error || !row) { toast("Couldn't open that site."); return }
     setEdit(toPoi(row))
@@ -55,13 +55,10 @@ export function useSiteDialogs(toast: (m: string) => void) {
     if (u.city !== undefined) d.addresssuburb = u.city
     if (u.state !== undefined) d.addressstate = u.state
     if (u.postcode !== undefined) d.addresspostcode = u.postcode
-    if (u.contact_email !== undefined) d.institutionemail = u.contact_email
-    if (u.contact_phone !== undefined) d.institutionphoneno = u.contact_phone
     if (u.latitude !== undefined) d.addresslatitude = u.latitude
     if (u.longitude !== undefined) d.addresslongitude = u.longitude
     if (x.institutionNickname !== undefined) d.institutionnickname = x.institutionNickname
     if (x.pharmacy_id !== undefined) d.pharmacyid = x.pharmacy_id || null
-    if (x.siteKeyAccess !== undefined) d.sitekeyaccess = x.siteKeyAccess ? 1 : null
     const status = x.institutionStatus ?? x.institutionstatus
     if (status !== undefined) d.institutionstatus = status || "ACTIVE"
     if (u.latitude !== undefined && u.longitude !== undefined) {
@@ -84,9 +81,9 @@ export function useSiteDialogs(toast: (m: string) => void) {
         institutionname: a.poiName, addressline1: a.addressLine1 || a.location, addressline2: a.addressLine2 || null,
         addressline3: a.addressLine3 || null, addresssuburb: a.addressSuburb || null, addressstate: a.state || null,
         institutionmappedstate: a.state || null, addresspostcode: a.postcode || null, addresslatitude: a.latitude,
-        addresslongitude: a.longitude, institutionemail: a.contactEmail || null, institutionphoneno: a.contactPhone || null,
+        addresslongitude: a.longitude,
         institutioncode: a.institutionCode || null, institutionnickname: a.institutionNickname || null,
-        pharmacyid: a.pharmacyId || null, sitekeyaccess: a.siteKeyAccess ? 1 : null,
+        pharmacyid: a.pharmacyId || null,
         provider: await providerFor(a.latitude, a.longitude, a.postcode, a.state),
       })
       if (error) throw error
