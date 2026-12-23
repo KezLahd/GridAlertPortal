@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: "Wattle — power outages near your clinics",
   description: "Planned and unplanned power outages near your clinics and pharmacies, from Australia's electricity distributors.",
   applicationName: "Wattle",
+  // Safari on iPhone shows Apple's own bar to get (or open) the app
+  itunes: { appId: "6835014377" },
   icons: {
     icon: [{ url: "/wattle-mark-small.svg", type: "image/svg+xml" }],
     apple: "/apple-icon.png",

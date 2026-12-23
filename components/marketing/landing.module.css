@@ -97,16 +97,10 @@
 .title { font-family: var(--rounded); font-weight: 700; font-size: clamp(44px, 5.6vw, 84px); line-height: 1; letter-spacing: -0.035em; margin: 0 0 18px; text-wrap: balance; }
 .lede { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.5; color: var(--muted) !important; margin: 0; max-width: 500px; text-wrap: pretty; }
 
-/* the App Store button: Apple's black badge shape, greyed out with "Coming soon" until the app is live */
-.store {
-  display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 20px 0 16px; border-radius: 14px;
-  background: #24211c; color: #fbf8f2 !important; opacity: 0.5; cursor: not-allowed; user-select: none;
-}
-@media (prefers-color-scheme: dark) { .store { background: #f3eee4; color: #12100d !important; opacity: 0.42; } }
-.store svg { width: 22px; height: 22px; margin-top: -3px; flex: none; }
-.storeText { display: flex; flex-direction: column; line-height: 1.05; color: inherit !important; text-align: left; }
-.storeText small { font-family: var(--text); font-size: 11px; font-weight: 600; letter-spacing: 0.01em; }
-.storeText b { font-family: var(--text); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; }
+/* the App Store badge: Apple's artwork as supplied, sized to the Get in touch button's height */
+.store { display: inline-flex; flex: none; border-radius: 9px; transition: transform 0.18s var(--ease); }
+.store:active { transform: scale(0.97); }
+.store img { display: block; height: 50px; width: auto; }
 
 /* a clip or still from the app: the phone's own screen, rounded like the display, with a soft gold glow behind */
 .screen { position: relative; }
